@@ -3,22 +3,29 @@
  ******************************************************************************/
 
 :root {
-  --global-bg-color: #f6f5f0;
+  // Mason palette (web green and gold as used on gmu.edu)
+  --mason-green: #{$mason-green};
+  --mason-gold: #{$mason-gold};
+
+  --global-bg-color: #{$white-color};
   --global-code-bg-color: #{$code-bg-color-light};
-  --global-text-color: #181c1a;
-  --global-text-color-light: #5d655f;
-  --global-heading-color: #181c1a;
-  --global-theme-color: #{$gmu-green};
-  --global-hover-color: #{$gmu-green};
+  --global-text-color: #2b2b2a;
+  --global-text-color-light: #555553;
+  --global-heading-color: #{$mason-green};
+  --global-theme-color: #{$mason-green};
+  --global-hover-color: #{$gmu-green-dark};
   --global-hover-text-color: #{$white-color};
-  --global-footer-bg-color: #{$gmu-green};
+  --global-band-bg-color: #{$white-color};
+  --global-nav-bg-color: #{$mason-green};
+  --global-utility-link-color: #5c5b58;
+  --global-footer-bg-color: #{$mason-green};
   --global-footer-text-color: #{$white-color};
   --global-footer-link-color: #{$white-color};
-  --global-distill-app-color: #{$gmu-green};
-  --global-divider-color: #d8ddd7;
-  --global-accent-soft-color: #e3efe8;
+  --global-distill-app-color: #{$mason-green};
+  --global-divider-color: #cdd5d4;
+  --global-accent-soft-color: #e6efe9;
   --global-card-bg-color: #{$white-color};
-  --global-highlight-color: #{$gmu-green};
+  --global-highlight-color: #{$mason-green};
   --global-back-to-top-bg-color: rgba(#{red($black-color)}, #{green($black-color)}, #{blue($black-color)}, 0.4);
   --global-back-to-top-text-color: #{$white-color};
 
@@ -68,21 +75,24 @@
 }
 
 html[data-theme="dark"] {
-  --global-bg-color: #0b0e0c;
+  --global-bg-color: #0d1210;
   --global-code-bg-color: #{$code-bg-color-dark};
-  --global-text-color: #e9ede9;
-  --global-text-color-light: #8d978f;
-  --global-heading-color: #e9ede9;
-  --global-theme-color: #3ddc97;
-  --global-hover-color: #3ddc97;
-  --global-hover-text-color: #06140d;
-  --global-footer-bg-color: #0b0e0c;
-  --global-footer-text-color: #8d978f;
-  --global-footer-link-color: #e9ede9;
-  --global-distill-app-color: #e9ede9;
-  --global-divider-color: #243029;
-  --global-accent-soft-color: #12261c;
-  --global-card-bg-color: #121714;
+  --global-text-color: #e6ebe8;
+  --global-text-color-light: #9aa6a0;
+  --global-heading-color: #e6ebe8;
+  --global-theme-color: #{$mason-gold};
+  --global-hover-color: #ffd866;
+  --global-hover-text-color: #0d1210;
+  --global-band-bg-color: #0d1210;
+  --global-nav-bg-color: #{$gmu-green-dark};
+  --global-utility-link-color: #9aa6a0;
+  --global-footer-bg-color: #{$gmu-green-darker};
+  --global-footer-text-color: #dfe7e2;
+  --global-footer-link-color: #{$white-color};
+  --global-distill-app-color: #e6ebe8;
+  --global-divider-color: #24302a;
+  --global-accent-soft-color: #1b2a22;
+  --global-card-bg-color: #141b17;
   --global-back-to-top-bg-color: rgba(233, 237, 233, 0.5);
   --global-back-to-top-text-color: #{$black-color};
 

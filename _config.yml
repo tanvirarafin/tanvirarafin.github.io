@@ -46,13 +46,31 @@ rss_icon: false
 # Layout
 # -----------------------------------------------------------------------------
 
-navbar_fixed: true
-footer_fixed: true
+navbar_fixed: false # the Mason header keeps its green nav bar sticky on its own
+footer_fixed: false
 search_enabled: false
 socials_in_search: true
 
 # Dimensions
 max_width: 930px
+
+# Mason look: university lockup and utility links in the header, contact block in the footer
+# (used by _includes/header.liquid and _includes/footer.liquid)
+mason:
+  university: George Mason University
+  unit: Department of Cyber Security Engineering
+  college: College of Engineering and Computing
+  lab: SPIRE Lab
+  utility_links:
+    - { title: George Mason University, url: "https://www.gmu.edu" }
+    - { title: College of Engineering and Computing, url: "https://cec.gmu.edu" }
+    - { title: Cyber Security Engineering, url: "https://cybersecurity.gmu.edu" }
+  address:
+    - 322 Research Hall
+    - 10401 York River Road
+    - Fairfax, VA 22030
+  phone: "+1 703 993 1741"
+  email: marafin@gmu.edu
 
 # TODO: add layout settings (single page vs. multi-page)
 
@@ -465,7 +483,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Material+Icons&display=swap"
   highlightjs:
     integrity:
       css:

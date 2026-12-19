@@ -1,6 +1,38 @@
-{% if site.footer_fixed %}
-  <footer class="fixed-bottom" role="contentinfo">
-    <div class="container mt-0">
+<!-- Mason-style footer: lockup + contact block, site links, credits -->
+<footer class="mason-footer" role="contentinfo">
+  <div class="container mason-wide">
+    <div class="mason-footer-top">
+      <div class="mason-footer-brand">
+        <span class="mason-footer-univ">{{ site.mason.university | default: 'George Mason University' }}</span>
+        <span class="mason-footer-name">
+          {%- if site.title == 'blank' -%}{{ site.first_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif -%}
+        </span>
+        {% if site.mason.unit %}<span class="mason-footer-unit">{{ site.mason.unit }}</span>{% endif %}
+        {% if site.mason.college %}<span class="mason-footer-unit">{{ site.mason.college }}</span>{% endif %}
+      </div>
+      <address class="mason-footer-contact">
+        {% if site.mason.lab %}<span class="mason-footer-tag">{{ site.mason.lab }}</span>{% endif %}
+        {% for line in site.mason.address %}<span>{{ line }}</span>{% endfor %}
+        {% if site.mason.phone %}<a href="tel:{{ site.mason.phone | remove: ' ' }}">{{ site.mason.phone }}</a>{% endif %}
+        {% if site.mason.email %}<a href="mailto:{{ site.mason.email }}">{{ site.mason.email }}</a>{% endif %}
+      </address>
+    </div>
+
+    <nav class="mason-footer-links" aria-label="Site pages">
+      {% for page in site.pages %}
+        {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
+      {% endfor %}
+      <a href="{{ '/' | relative_url }}">{{ about_title }}</a>
+      {% assign sorted_pages = site.pages | sort: 'nav_order' %}
+      {% for p in sorted_pages %}
+        {% if p.nav and p.autogen == null and p.dropdown != true %}
+          {% if p.permalink contains '/blog/' %}{% assign url = '/blog/' %}{% else %}{% assign url = p.url %}{% endif %}
+          <a href="{{ url | relative_url }}">{{ p.title }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+    <div class="mason-footer-meta">
       {{ site.footer_text }}
       {% if site.impressum_path %}
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
@@ -9,17 +41,5 @@
         Last updated: {{ 'now' | date: '%B %d, %Y' }}.
       {% endif %}
     </div>
-  </footer>
-{% else %}
-  <footer class="sticky-bottom mt-5" role="contentinfo">
-    <div class="container">
-      {{ site.footer_text }}
-      {% if site.impressum_path %}
-        <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-      {% endif %}
-      {% if site.last_updated %}
-        Last updated: {{ 'now' | date: '%B %d, %Y' }}.
-      {% endif %}
-    </div>
-  </footer>
-{% endif %}
+  </div>
+</footer>
