@@ -43,13 +43,27 @@ module Jekyll
     end
 
     def bust_file_cache(file_name)
-      CacheDigester.new(file_name: file_name, directory: nil).digest!
+      CacheDigester.new(file_name: file_name, directory: nil).digest! + purge_stamp(file_name)
     end
 
     def bust_css_cache(file_name)
       # Sass partials live in _sass/ (not assets/_sass/); hashing a missing
       # directory produced a constant MD5 and browsers kept stale CSS.
-      CacheDigester.new(file_name: file_name, directory: '_sass').digest!
+      CacheDigester.new(file_name: file_name, directory: '_sass').digest! + purge_stamp(file_name)
+    end
+
+    private
+
+    # The deploy runs PurgeCSS over assets/css/*.css after the build, so what a
+    # stylesheet serves also depends on which classes the pages use. Hashing the
+    # source alone left bootstrap.min.css at the same URL when the navbar moved
+    # from navbar-expand-sm to navbar-expand-lg, and cached copies kept the menu
+    # collapsed. Tie these files to the build so new pages never get old CSS.
+    def purge_stamp(file_name)
+      return '' unless file_name.include?('assets/css/') && file_name.end_with?('.css')
+
+      site = @context.registers[:site]
+      "&build=#{site.time.to_i}"
     end
   end
 end
