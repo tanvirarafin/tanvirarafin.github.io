@@ -4,12 +4,29 @@ layout: default
 {% assign h = site.data.home %}
 {% assign venues = site.data.venues %}
 <div class="home">
+  {% if h.hero_image %}
+    <!-- Mason-style banner: green panel + lab photo, gold rule underneath -->
+    <section class="home-banner">
+      <div class="home-banner-panel">
+        <span class="home-eyebrow">{{ h.eyebrow }}</span>
+        <h1 class="home-name">{{ h.name }}</h1>
+        <p class="home-tagline">{{ h.tagline }}</p>
+      </div>
+      <figure class="home-banner-photo">
+        <img src="{{ h.hero_image.src | relative_url }}" alt="{{ h.hero_image.alt }}" width="1600" height="1123" loading="eager" fetchpriority="high">
+        {% if h.hero_image.credit %}<figcaption>{{ h.hero_image.credit }}</figcaption>{% endif %}
+      </figure>
+    </section>
+  {% endif %}
+
   <!-- Hero -->
   <section class="home-hero">
     <div class="home-hero-copy">
-      <h1 class="home-name">{{ h.name }}</h1>
-      <span class="home-eyebrow">{{ h.eyebrow }}</span>
-      <p class="home-tagline">{{ h.tagline }}</p>
+      {% unless h.hero_image %}
+        <h1 class="home-name">{{ h.name }}</h1>
+        <span class="home-eyebrow">{{ h.eyebrow }}</span>
+        <p class="home-tagline">{{ h.tagline }}</p>
+      {% endunless %}
       <p class="home-intro">{{ h.intro }}</p>
       <div class="home-tags">
         {% for t in h.tags %}<span class="home-tag">{{ t }}</span>{% endfor %}

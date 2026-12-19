@@ -1,0 +1,466 @@
+/*******************************************************************************
+ * Mason look: George Mason University web style (green/gold, Figtree headings,
+ * Open Sans body, white brand band, green nav bar, green footer).
+ * Loaded after the base theme, so these rules win over al-folio defaults.
+ ******************************************************************************/
+
+:root {
+  --global-sans-font: "Open Sans", Verdana, Geneva, sans-serif;
+  --global-heading-font: "Figtree", "Open Sans", Arial, sans-serif;
+  --global-label-font: "Figtree", "Open Sans", Arial, sans-serif;
+}
+
+// ── Typography ──
+body {
+  font-family: var(--global-sans-font);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--global-heading-font);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--global-heading-color);
+}
+
+a:hover,
+table.table a:hover {
+  color: var(--global-hover-color);
+}
+
+// Page titles: bold Figtree with a short gold rule, like Mason page headers
+.post-header {
+  margin-bottom: 2rem;
+
+  .post-title {
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.1;
+    color: var(--global-heading-color);
+
+    &::after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 5px;
+      margin-top: 0.85rem;
+      background: var(--mason-gold);
+    }
+  }
+
+  .post-description {
+    color: var(--global-text-color-light);
+    font-size: 1.05rem;
+    margin-top: 0.75rem;
+  }
+}
+
+// Wide containers for the header, footer and homepage
+.container.mason-wide {
+  max-width: 1152px;
+}
+
+// ── Brand band (white, scrolls away) ──
+.mason-brandbar {
+  background: var(--global-band-bg-color);
+}
+
+.mason-brandbar-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1rem;
+}
+
+.mason-lockup {
+  display: flex;
+  flex-direction: column;
+  padding-left: 14px;
+  border-left: 5px solid var(--mason-gold);
+  line-height: 1.1;
+  text-decoration: none !important;
+
+  span {
+    display: block;
+  }
+}
+
+.mason-lockup-univ {
+  font-family: var(--global-heading-font);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--global-heading-color) !important;
+}
+
+.mason-lockup-name {
+  margin-top: 2px;
+  font-family: var(--global-heading-font);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--global-heading-color) !important;
+}
+
+.mason-lockup-unit {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--global-text-color-light) !important;
+}
+
+.mason-utility {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.2rem;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+
+  a {
+    font-family: var(--global-label-font);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--global-utility-link-color);
+
+    &:hover {
+      color: var(--global-heading-color);
+    }
+  }
+}
+
+// ── Green nav bar (sticky) ──
+.mason-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.navbar.mason-nav {
+  min-height: 54px;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  background-color: var(--global-nav-bg-color);
+  opacity: 1;
+
+  .mason-nav-brand {
+    font-family: var(--global-heading-font);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 15px 13px;
+    border-bottom: 4px solid transparent;
+    font-family: var(--global-heading-font);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #fff;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+
+  .navbar-nav .nav-item:first-child > .nav-link {
+    padding-left: 0;
+  }
+
+  .navbar-nav .nav-item > .nav-link:hover,
+  .navbar-nav .nav-item.active > .nav-link {
+    border-bottom-color: var(--mason-gold);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    font-weight: 700;
+    background-color: rgba(0, 0, 0, 0.18);
+  }
+
+  .dropdown-menu {
+    margin-top: 0;
+    border: 0;
+    border-top: 4px solid var(--mason-gold);
+    border-radius: 0;
+    background-color: var(--global-card-bg-color);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+    .dropdown-item {
+      font-family: var(--global-heading-font);
+      font-weight: 600;
+      color: var(--global-text-color);
+
+      &:hover,
+      &.active {
+        color: #fff;
+        background-color: var(--global-nav-bg-color);
+      }
+    }
+  }
+
+  .mason-nav-tools {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  #light-toggle,
+  #search-toggle,
+  #search-toggle .nav-link {
+    color: #fff;
+    font-size: 1.1rem;
+
+    &:hover {
+      color: var(--mason-gold);
+    }
+  }
+
+  .navbar-toggler {
+    border: 0;
+    padding: 0.6rem 0;
+
+    .icon-bar {
+      background-color: #fff;
+    }
+  }
+}
+
+// The short name in the bar only shows on narrow screens, where the band wraps
+@media (min-width: 992px) {
+  .navbar.mason-nav .mason-nav-brand {
+    display: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .mason-utility {
+    display: none;
+  }
+
+  .navbar.mason-nav {
+    .navbar-collapse {
+      padding-bottom: 0.75rem;
+    }
+
+    .navbar-nav .nav-link,
+    .navbar-nav .nav-item:first-child > .nav-link {
+      padding: 10px 0 10px 12px;
+      border-bottom: 0;
+      border-left: 4px solid transparent;
+    }
+
+    .navbar-nav .nav-item > .nav-link:hover,
+    .navbar-nav .nav-item.active > .nav-link {
+      border-left-color: var(--mason-gold);
+    }
+
+    .mason-nav-tools {
+      padding-left: 12px;
+    }
+  }
+}
+
+// Reading progress: a gold line along the bottom of the nav bar
+.mason-header progress,
+.mason-header .progress-container {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+}
+
+.mason-header progress::-webkit-progress-value {
+  background-color: var(--mason-gold);
+}
+
+.mason-header progress::-moz-progress-bar {
+  background-color: var(--mason-gold);
+}
+
+// ── Footer ──
+.mason-footer {
+  margin-top: 4.5rem;
+  padding: 3rem 0 1.75rem;
+  border-top: 6px solid var(--mason-gold);
+  background-color: var(--global-footer-bg-color);
+  font-size: 0.9rem;
+
+  // al-folio colors every span/div/p with the body text color; undo that here
+  span,
+  div,
+  p,
+  address,
+  a {
+    color: var(--global-footer-text-color);
+  }
+
+  a:hover {
+    color: var(--mason-gold);
+    text-decoration: underline;
+  }
+}
+
+.mason-footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.mason-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mason-footer-univ {
+  max-width: 260px;
+  font-family: var(--global-heading-font);
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mason-footer .mason-footer-name {
+  margin: 0.9rem 0 0.2rem;
+  font-family: var(--global-heading-font);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mason-gold);
+}
+
+.mason-footer-unit {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.mason-footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0;
+  font-style: normal;
+  font-weight: 600;
+  text-align: right;
+}
+
+.mason-footer .mason-footer-tag {
+  margin-bottom: 0.5rem;
+  font-family: var(--global-heading-font);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--mason-gold);
+}
+
+.mason-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.4rem;
+  padding: 1.25rem 0 1rem;
+
+  a {
+    padding: 0 0.9rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.55);
+    font-family: var(--global-label-font);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+}
+
+.mason-footer .mason-footer-meta {
+  font-size: 0.75rem;
+  text-align: center;
+  opacity: 0.85;
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .mason-footer-contact {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+// ── Publications ──
+.publications {
+  h2.bibliography {
+    font-family: var(--global-heading-font);
+    font-weight: 800;
+    color: var(--global-heading-color);
+    opacity: 0.35;
+  }
+
+  ol.bibliography li {
+    .abbr abbr {
+      background-color: var(--mason-green) !important;
+      border-radius: 0;
+      font-family: var(--global-label-font);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .title {
+      font-family: var(--global-heading-font);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--global-heading-color);
+    }
+
+    .links a.btn {
+      border: 1px solid var(--global-theme-color);
+      border-radius: 0;
+      font-family: var(--global-label-font);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--global-theme-color);
+
+      &:hover {
+        background-color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+        color: var(--global-hover-text-color);
+      }
+    }
+  }
+}
+
+// Bootstrap buttons and badges in Mason colors
+.btn-primary,
+.badge-primary {
+  background-color: var(--mason-green);
+  border-color: var(--mason-green);
+}

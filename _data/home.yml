@@ -2,6 +2,10 @@
 eyebrow: Assistant Professor · Cyber Security Engineering · George Mason University
 name: Tanvir Arafin
 tagline: Secure computer architecture for autonomous and post-quantum systems.
+hero_image:
+  src: /assets/img/home/lab-hero.jpg
+  alt: Tanvir Arafin in the SPIRE Lab at George Mason University
+  credit: "Photo: Rafael Suanes · CEC 2026 Annual Report"
 intro: >-
   The SPIRE Lab finds side-channel and fault-injection weaknesses in emerging hardware,
   breaks and hardens autonomous systems, and builds spatial accelerators that make
