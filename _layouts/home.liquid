@@ -128,7 +128,7 @@ layout: default
         <a
           class="home-pub"
           href="{{ p.url }}"
-          {% if p.url contains 'http' %}
+          {% if p.url contains 'http' or p.url contains '.pdf' %}
             target="_blank" rel="noopener"
           {% endif %}
         >
