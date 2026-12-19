@@ -5,16 +5,33 @@
       <div class="mason-footer-brand">
         <span class="mason-footer-univ">{{ site.mason.university | default: 'George Mason University' }}</span>
         <span class="mason-footer-name">
-          {%- if site.title == 'blank' -%}{{ site.first_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif -%}
+          {%- if site.title == 'blank' -%}
+            {{ site.first_name }}
+            {{ site.last_name }}
+          {%- else -%}
+            {{ site.title }}
+          {%- endif -%}
         </span>
-        {% if site.mason.unit %}<span class="mason-footer-unit">{{ site.mason.unit }}</span>{% endif %}
-        {% if site.mason.college %}<span class="mason-footer-unit">{{ site.mason.college }}</span>{% endif %}
+        {% if site.mason.unit -%}
+          <span class="mason-footer-unit">{{ site.mason.unit }}</span>
+        {%- endif %}
+        {% if site.mason.college -%}
+          <span class="mason-footer-unit">{{ site.mason.college }}</span>
+        {%- endif %}
       </div>
       <address class="mason-footer-contact">
-        {% if site.mason.lab %}<span class="mason-footer-tag">{{ site.mason.lab }}</span>{% endif %}
-        {% for line in site.mason.address %}<span>{{ line }}</span>{% endfor %}
-        {% if site.mason.phone %}<a href="tel:{{ site.mason.phone | remove: ' ' }}">{{ site.mason.phone }}</a>{% endif %}
-        {% if site.mason.email %}<a href="mailto:{{ site.mason.email }}">{{ site.mason.email }}</a>{% endif %}
+        {% if site.mason.lab -%}
+          <span class="mason-footer-tag">{{ site.mason.lab }}</span>
+        {%- endif %}
+        {% for line in site.mason.address -%}
+          <span>{{ line }}</span>
+        {%- endfor %}
+        {% if site.mason.phone -%}
+          <a href="tel:{{ site.mason.phone | remove: ' ' }}">{{ site.mason.phone }}</a>
+        {%- endif %}
+        {% if site.mason.email -%}
+          <a href="mailto:{{ site.mason.email }}">{{ site.mason.email }}</a>
+        {%- endif %}
       </address>
     </div>
 

@@ -70,31 +70,31 @@ selected_publications:
     title: "ATTINA: Spatial Acceleration of Additive NTT for Energy-Efficient zkSNARKs at the Edge"
     takeaway: Additive number-theoretic transforms on Versal AI Engines for edge zero-knowledge proofs.
     year: 2026
-    url: https://doi.org/10.1145/3770743.3804075
+    url: /assets/pdf/DAC_2026.pdf
   - venue: HOST
     badge: HOST '26
     title: "LiDAR Spoofing for Compromising SLAM on ROS 2 Using Statistical Beam Adjustment &amp; Temporal Modeling"
     takeaway: A few percent of injected drift is enough to steer a TurtleBot3 into a wall. Student-led capstone.
     year: 2026
-    url: https://doi.org/10.1109/HOST68814.2026.11604594
+    url: /assets/pdf/HOST_2026.pdf
   - venue: DATE
     badge: DATE '26
     title: "GPU Acceleration of the Sum-Check Protocol over Towers of Binary Fields"
     takeaway: The sum-check bottleneck of Binius-style proof systems, on commodity GPUs.
     year: 2026
-    url: https://doi.org/10.23919/DATE69613.2026.11539722
+    url: /assets/pdf/DATE_2026.pdf
   - venue: PACT
     badge: PACT '25
     title: "Energy-Efficient Acceleration of Hash-Based Post-Quantum Cryptographic Schemes on Embedded Spatial Architectures"
     takeaway: "AXIOS: XMSS key generation 8.5× faster and 71× more energy-efficient than a Core i9-14900K."
     year: 2025
-    url: https://doi.org/10.1109/PACT65351.2025.00033
+    url: /assets/pdf/pact_2025.pdf
   - venue: ESL
     badge: ESL '26
     title: "ArKANe: Accelerating Kolmogorov–Arnold Networks on Reconfigurable Spatial Architectures"
     takeaway: Systolic and wavefront B-spline engines that beat an RTX 3090 on energy by more than 3×.
     year: 2026
-    url: https://doi.org/10.1109/LES.2025.3567918
+    url: /assets/pdf/esl_2025.pdf
 
 recognition:
   - { year: "2025", text: "Best Poster/Demo · ACM WiSec", url: "https://doi.org/10.1145/3734477.3736152" }
@@ -106,11 +106,51 @@ recognition:
 grants:
   summary: 15 projects · $10.1M
   items:
-    - { years: "2025–28", funder: "NSF SaTC", title: "SAGE: Secure Accelerators for Next-Generation Foundation Models", role: "PI", amount: "$275K share", url: /grants/sage/, active: true }
-    - { years: "2025–28", funder: "NSF CyberTraining", title: "CyberSTAR: CyberTraining for Secure Transportation and Reliable Autonomy", role: "Lead PI", amount: "$200K share", url: /grants/cyberstar/, active: true }
-    - { years: "2026–29", funder: "NSF CyberAI", title: "CyberAI Innovation: Modernizing IoT/Edge Cybersecurity Education", role: "Co-PI", amount: "$200K share", url: /grants/, active: true }
-    - { years: "2025–29", funder: "NSF SFS", title: "EAGLE: CyberCorps Scholarship for Service", role: "Co-PI", amount: "$791K share", url: /grants/, active: true }
-    - { years: "2026–27", funder: "CCI · VIPA", title: "GAIA and CASPER: GPU power attacks; analog sensing for the grid", role: "PI", amount: "$100K share", url: /grants/gaia/, active: true }
+    - {
+        years: "2025–28",
+        funder: "NSF SaTC",
+        title: "SAGE: Secure Accelerators for Next-Generation Foundation Models",
+        role: "PI",
+        amount: "$275K share",
+        url: /grants/sage/,
+        active: true,
+      }
+    - {
+        years: "2025–28",
+        funder: "NSF CyberTraining",
+        title: "CyberSTAR: CyberTraining for Secure Transportation and Reliable Autonomy",
+        role: "Lead PI",
+        amount: "$200K share",
+        url: /grants/cyberstar/,
+        active: true,
+      }
+    - {
+        years: "2026–29",
+        funder: "NSF CyberAI",
+        title: "CyberAI Innovation: Modernizing IoT/Edge Cybersecurity Education",
+        role: "Co-PI",
+        amount: "$200K share",
+        url: /grants/,
+        active: true,
+      }
+    - {
+        years: "2025–29",
+        funder: "NSF SFS",
+        title: "EAGLE: CyberCorps Scholarship for Service",
+        role: "Co-PI",
+        amount: "$791K share",
+        url: /grants/,
+        active: true,
+      }
+    - {
+        years: "2026–27",
+        funder: "CCI · VIPA",
+        title: "GAIA and CASPER: GPU power attacks; analog sensing for the grid",
+        role: "PI",
+        amount: "$100K share",
+        url: /grants/gaia/,
+        active: true,
+      }
 
 lab:
   eyebrow: SPIRE Lab

@@ -5,17 +5,23 @@
       <span class="mason-lockup-univ">{{ site.mason.university | default: 'George Mason University' }}</span>
       <span class="mason-lockup-name">
         {%- if site.title == 'blank' -%}
-          {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
+          {{ site.first_name }}
+          {{ site.middle_name }}
+          {{ site.last_name }}
         {%- else -%}
           {{ site.title }}
         {%- endif -%}
       </span>
-      {% if site.mason.unit %}<span class="mason-lockup-unit">{{ site.mason.unit }}</span>{% endif %}
+      {% if site.mason.unit -%}
+        <span class="mason-lockup-unit">{{ site.mason.unit }}</span>
+      {%- endif %}
     </a>
     {% if site.mason.utility_links %}
       <ul class="mason-utility" aria-label="George Mason links">
         {% for l in site.mason.utility_links %}
-          <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.title }}</a></li>
+          <li>
+            <a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.title }}</a>
+          </li>
         {% endfor %}
       </ul>
     {% endif %}
@@ -27,7 +33,12 @@
   <nav id="navbar" class="navbar navbar-dark navbar-expand-lg mason-nav" role="navigation">
     <div class="container mason-wide">
       <a class="navbar-brand mason-nav-brand" href="{{ '/' | relative_url }}">
-        {%- if site.title == 'blank' -%}{{ site.first_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif -%}
+        {%- if site.title == 'blank' -%}
+          {{ site.first_name }}
+          {{ site.last_name }}
+        {%- else -%}
+          {{ site.title }}
+        {%- endif -%}
       </a>
       {% if site.enable_navbar_social and page.permalink == '/' %}
         <!-- Social Icons -->
